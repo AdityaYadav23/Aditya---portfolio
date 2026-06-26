@@ -97,7 +97,7 @@ export default function ResumeSection() {
           >
             <a
               href="/resume.pdf"
-              download
+              download="ADITYA YADAV - Resume.pdf"
               className="flex items-center gap-2 px-6 py-3 bg-accent text-white font-semibold text-sm rounded-lg hover:bg-accent-dim transition-colors shadow-accent"
             >
               <Download size={16} />

@@ -103,7 +103,7 @@ export default function HeroSection() {
               </a>
               <a
                 href="/resume.pdf"
-                download
+                download="ADITYA YADAV - Resume.pdf"
                 className="flex items-center gap-2 px-6 py-3 bg-surface-2 border border-border text-text-primary font-semibold text-sm rounded-lg hover:border-border-hover hover:bg-surface-3 transition-all duration-200"
               >
                 <Download size={16} />
