@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Github, ExternalLink, TrendingUp, Users, ShoppingCart, DollarSign } from "lucide-react";
 import { PROJECTS } from "@/lib/data";
+import Link from "next/link";
 
 const PROJECT_ICONS = [Users, TrendingUp, ShoppingCart, DollarSign];
 
@@ -18,110 +19,114 @@ function ProjectCard({ project, index, inView }: { project: typeof PROJECTS[0]; 
       transition={{ duration: 0.6, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      className="bg-surface-2 border border-border rounded-2xl overflow-hidden hover:border-border-hover hover:shadow-card-hover transition-all duration-300 flex flex-col"
+      className="bg-surface-2 border border-border rounded-2xl overflow-hidden hover:border-border-hover hover:shadow-card-hover transition-all duration-300 flex flex-col group/card"
     >
-      {/* Card header / visual */}
-      <div
-        className="h-44 relative overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${project.color}15 0%, ${project.color}05 100%)` }}
-      >
-        <div className="absolute inset-0 grid-dot-pattern opacity-30" />
-        {/* Animated accent orb */}
-        <motion.div
-          animate={hovered ? { scale: 1.2, opacity: 0.6 } : { scale: 1, opacity: 0.3 }}
-          transition={{ duration: 0.4 }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full blur-2xl"
-          style={{ background: project.color }}
-        />
+      <Link href={`/projects/${project.id}/`} className="flex flex-col flex-1">
+        {/* Card header / visual */}
+        <div
+          className="h-44 relative overflow-hidden"
+          style={{ background: `linear-gradient(135deg, ${project.color}15 0%, ${project.color}05 100%)` }}
+        >
+          <div className="absolute inset-0 grid-dot-pattern opacity-30" />
+          {/* Animated accent orb */}
+          <motion.div
+            animate={hovered ? { scale: 1.2, opacity: 0.6 } : { scale: 1, opacity: 0.3 }}
+            transition={{ duration: 0.4 }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full blur-2xl"
+            style={{ background: project.color }}
+          />
 
-        {/* Icon + Category */}
-        <div className="absolute top-4 left-4 flex items-center gap-2">
-          <div
-            className="w-9 h-9 rounded-lg flex items-center justify-center"
-            style={{ background: `${project.color}20`, border: `1px solid ${project.color}30` }}
-          >
-            <Icon size={17} style={{ color: project.color }} />
-          </div>
-          <span
-            className="text-xs font-mono font-medium px-2 py-1 rounded-md"
-            style={{ color: project.color, background: `${project.color}15` }}
-          >
-            {project.category}
-          </span>
-        </div>
-
-        {/* Mock dashboard elements */}
-        <div className="absolute bottom-4 right-4 flex gap-2 opacity-40">
-          {[60, 80, 45, 90, 70].map((h, i) => (
+          {/* Icon + Category */}
+          <div className="absolute top-4 left-4 flex items-center gap-2">
             <div
-              key={i}
-              className="w-2 rounded-t"
-              style={{ height: `${h * 0.4}px`, background: project.color, marginTop: `${(90 - h) * 0.4}px` }}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Card body */}
-      <div className="p-6 flex flex-col flex-1">
-        <div className="mb-4">
-          <p className="text-text-tertiary text-xs font-mono mb-1">{project.subtitle}</p>
-          <h3 className="font-display font-bold text-text-primary text-lg leading-tight">{project.title}</h3>
-        </div>
-
-        <p className="text-text-secondary text-sm leading-relaxed mb-5 flex-1">{project.description}</p>
-
-        {/* Impact bullets */}
-        <div className="mb-5 space-y-2">
-          {project.impact.map((item) => (
-            <div key={item} className="flex items-start gap-2">
-              <span className="w-1 h-1 rounded-full mt-2 flex-shrink-0" style={{ background: project.color }} />
-              <p className="text-text-secondary text-xs leading-relaxed">{item}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Tech stack */}
-        <div className="flex flex-wrap gap-1.5 mb-5">
-          {project.tech.map((t) => (
-            <span
-              key={t}
-              className="px-2 py-1 bg-surface-3 border border-border text-text-tertiary text-xs rounded-md"
+              className="w-9 h-9 rounded-lg flex items-center justify-center"
+              style={{ background: `${project.color}20`, border: `1px solid ${project.color}30` }}
             >
-              {t}
+              <Icon size={17} style={{ color: project.color }} />
+            </div>
+            <span
+              className="text-xs font-mono font-medium px-2 py-1 rounded-md"
+              style={{ color: project.color, background: `${project.color}15` }}
+            >
+              {project.category}
             </span>
-          ))}
+          </div>
+
+          {/* Mock dashboard elements */}
+          <div className="absolute bottom-4 right-4 flex gap-2 opacity-40">
+            {[60, 80, 45, 90, 70].map((h, i) => (
+              <div
+                key={i}
+                className="w-2 rounded-t"
+                style={{ height: `${h * 0.4}px`, background: project.color, marginTop: `${(90 - h) * 0.4}px` }}
+              />
+            ))}
+          </div>
         </div>
 
-        {/* Buttons */}
-        <div className="flex items-center gap-2 pt-4 border-t border-border">
+        {/* Card body */}
+        <div className="p-6 flex flex-col flex-1">
+          <div className="mb-4">
+            <p className="text-text-tertiary text-xs font-mono mb-1">{project.subtitle}</p>
+            <h3 className="font-display font-bold text-text-primary text-lg leading-tight group-hover/card:text-accent transition-colors">
+              {project.title}
+            </h3>
+          </div>
+
+          <p className="text-text-secondary text-sm leading-relaxed mb-5 flex-1">{project.description}</p>
+
+          {/* Impact bullets */}
+          <div className="mb-5 space-y-2">
+            {project.impact.map((item) => (
+              <div key={item} className="flex items-start gap-2">
+                <span className="w-1 h-1 rounded-full mt-2 flex-shrink-0" style={{ background: project.color }} />
+                <p className="text-text-secondary text-xs leading-relaxed">{item}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Tech stack */}
+          <div className="flex flex-wrap gap-1.5 mb-5">
+            {project.tech.map((t) => (
+              <span
+                key={t}
+                className="px-2 py-1 bg-surface-3 border border-border text-text-tertiary text-xs rounded-md"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </Link>
+
+      {/* Buttons */}
+      <div className="px-6 pb-6 pt-4 border-t border-border flex items-center gap-2">
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 px-4 py-2 bg-surface-3 border border-border text-text-secondary hover:text-text-primary hover:border-border-hover text-xs font-medium rounded-lg transition-all duration-200"
+        >
+          <Github size={14} />
+          GitHub
+        </a>
+        {project.demo ? (
           <a
-            href={project.github}
+            href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 bg-surface-3 border border-border text-text-secondary hover:text-text-primary hover:border-border-hover text-xs font-medium rounded-lg transition-all duration-200"
+            className="flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg transition-all duration-200"
+            style={{ color: project.color, background: `${project.color}10`, border: `1px solid ${project.color}25` }}
           >
-            <Github size={14} />
-            GitHub
+            <ExternalLink size={14} />
+            Live Demo
           </a>
-          {project.demo ? (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg transition-all duration-200"
-              style={{ color: project.color, background: `${project.color}10`, border: `1px solid ${project.color}25` }}
-            >
-              <ExternalLink size={14} />
-              Live Demo
-            </a>
-          ) : (
-            <span className="flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg text-text-tertiary bg-surface-3 border border-border cursor-not-allowed opacity-50">
-              <ExternalLink size={14} />
-              Demo Soon
-            </span>
-          )}
-        </div>
+        ) : (
+          <span className="flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg text-text-tertiary bg-surface-3 border border-border cursor-not-allowed opacity-50">
+            <ExternalLink size={14} />
+            Demo Soon
+          </span>
+        )}
       </div>
     </motion.article>
   );

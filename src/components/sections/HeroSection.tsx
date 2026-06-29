@@ -169,12 +169,6 @@ export default function HeroSection() {
                 <div className="absolute top-3 right-3 w-2 h-2 rounded-full bg-accent/40 pointer-events-none" />
                 <div className="absolute bottom-3 left-3 w-2 h-2 rounded-full bg-accent-2/40 pointer-events-none" />
               </div>
-
-              {/* Floating badge */}
-              <div className="absolute -bottom-3 -right-3 glass rounded-xl px-3 py-2 border border-border shadow-card">
-                <p className="text-xs font-mono text-accent font-medium">85% accuracy</p>
-                <p className="text-xs text-text-tertiary">ML model</p>
-              </div>
             </motion.div>
 
             {/* Stats grid */}

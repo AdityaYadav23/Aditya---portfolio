@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, BarChart2 } from "lucide-react";
 import { NAV_LINKS } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -42,21 +43,21 @@ export default function Navbar() {
       >
         <nav className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2.5 group">
+          <Link href="/" className="flex items-center gap-2.5 group">
             <div className="w-8 h-8 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
               <BarChart2 size={16} className="text-accent" />
             </div>
             <span className="font-display font-semibold text-text-primary text-sm tracking-tight">
               Aditya<span className="text-accent">.</span>
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Nav */}
           <ul className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
+                <Link
+                  href={`/${link.href}`}
                   className={cn(
                     "relative px-4 py-2 text-sm font-medium transition-colors rounded-lg",
                     activeSection === link.href.slice(1)
@@ -72,19 +73,19 @@ export default function Navbar() {
                     />
                   )}
                   <span className="relative z-10">{link.label}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="px-4 py-2 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
             >
               Hire Me
-            </a>
+            </Link>
             <a
               href="/resume.pdf"
               download
@@ -118,13 +119,13 @@ export default function Navbar() {
             <ul className="flex flex-col px-6 py-4 gap-1">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
+                  <Link
+                    href={`/${link.href}`}
                     onClick={() => setMobileOpen(false)}
                     className="block px-4 py-3 text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-3 rounded-lg transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li className="pt-2 border-t border-border mt-2">
