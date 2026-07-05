@@ -137,6 +137,15 @@ export const EXPERIENCE = [
 
 export const CERTIFICATIONS = [
   {
+    id: "data-manipulation-sql-server",
+    title: "Data Manipulation and Transactions in SQL Server",
+    issuer: "Microsoft | Coursera",
+    grade: "Completed",
+    description: "Advanced SQL Server querying, transaction management, and database manipulation.",
+    color: "#00A4EF",
+    link: "/certificates/Data Manipulation And Transaction IN SQL Server.pdf",
+  },
+  {
     id: "power-bi-virtual-agents",
     title: "Power BI & Power Virtual Agents",
     issuer: "Microsoft | Coursera",
